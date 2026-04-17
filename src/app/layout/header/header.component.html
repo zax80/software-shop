@@ -1,1 +1,26 @@
-<p>header works!</p>
+<header>
+  <nav>
+    <a routerLink="/home" class="logo">SoftwareShop</a>
+
+    <div class="nav-links">
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/catalog" routerLinkActive="active">Catalog</a>
+
+      <a routerLink="/cart" routerLinkActive="active" class="cart-link">
+        🛒 Cart
+        @if (cartService.cartCount() > 0) {
+          <span class="cart-badge">{{ cartService.cartCount() }}</span>
+        }
+      </a>
+
+      @if (authService.isLoggedIn()) {
+        <a routerLink="/create" routerLinkActive="active">Add Product</a>
+        <span class="username">{{ authService.currentUser()?.username }}</span>
+        <button (click)="logout()">Logout</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active">Login</a>
+        <a routerLink="/register" routerLinkActive="active">Register</a>
+      }
+    </div>
+  </nav>
+</header>

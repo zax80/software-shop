@@ -1,1 +1,35 @@
-<p>product-details works!</p>
+<section class="details">
+  @if (isLoading) {
+    <p class="loading">Loading product...</p>
+  }
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (product) {
+    <div class="product-details">
+      <img [src]="product.imageUrl" [alt]="product.name" />
+      <div class="product-info">
+        <h1>{{ product.name }}</h1>
+        <p class="category">{{ product.category }}</p>
+        <p class="description">{{ product.description }}</p>
+        <p class="price">${{ product.price }}</p>
+        <p class="owner">Added by: {{ product.owner.username }}</p>
+
+        <div class="actions">
+          <a routerLink="/catalog" class="btn-back">Back to Catalog</a>
+          
+          <button (click)="cartService.addToCart(product!)" class="btn-cart">
+            🛒 Add to Cart
+          </button>
+
+          @if (isOwner()) {
+            <a [routerLink]="['/edit', product._id]" class="btn-edit">Edit</a>
+            <button (click)="deleteProduct()" class="btn-delete">Delete</button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</section>

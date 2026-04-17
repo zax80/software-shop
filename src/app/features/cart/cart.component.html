@@ -1,0 +1,41 @@
+<section class="cart">
+  <h1>Shopping Cart</h1>
+
+  @if (cartService.cartItems().length === 0) {
+    <div class="empty-cart">
+      <p>Your cart is empty.</p>
+      <a routerLink="/catalog" class="btn-browse">Browse Catalog</a>
+    </div>
+  } @else {
+    <div class="cart-content">
+      <div class="cart-items">
+        @for (item of cartService.cartItems(); track item.product._id) {
+          <div class="cart-item">
+            <img [src]="item.product.imageUrl" [alt]="item.product.name" />
+            <div class="item-info">
+              <h3>{{ item.product.name }}</h3>
+              <p class="category">{{ item.product.category }}</p>
+              <p class="price">${{ item.product.price }}</p>
+            </div>
+            <div class="item-quantity">
+              <span>Qty: {{ item.quantity }}</span>
+            </div>
+            <div class="item-total">
+              <p>${{ item.product.price * item.quantity }}</p>
+            </div>
+            <button (click)="cartService.removeFromCart(item.product._id)" class="btn-remove">
+              Remove
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="cart-summary">
+        <h2>Order Summary</h2>
+        <p>Items: {{ cartService.cartCount() }}</p>
+        <p class="total">Total: ${{ cartService.cartTotal() }}</p>
+        <button (click)="cartService.clearCart()" class="btn-clear">Clear Cart</button>
+      </div>
+    </div>
+  }
+</section>

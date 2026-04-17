@@ -1,1 +1,86 @@
-<p>create-product works!</p>
+<section class="form-section">
+  <div class="form-container">
+    <h1>Add New Product</h1>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Product Name</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Enter product name"
+        />
+        @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
+          <span class="validation-error">Name must be at least 3 characters.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Enter product description"
+          rows="4"
+        ></textarea>
+        @if (productForm.get('description')?.invalid && productForm.get('description')?.touched) {
+          <span class="validation-error">Description must be at least 10 characters.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="price">Price ($)</label>
+        <input
+          id="price"
+          type="number"
+          formControlName="price"
+          placeholder="Enter price"
+        />
+        @if (productForm.get('price')?.invalid && productForm.get('price')?.touched) {
+          <span class="validation-error">Please enter a valid price.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" formControlName="category">
+          <option value="">Select category</option>
+          <option value="Antivirus">Antivirus</option>
+          <option value="Office">Office</option>
+          <option value="Design">Design</option>
+          <option value="Development">Development</option>
+          <option value="Games">Games</option>
+          <option value="Other">Other</option>
+        </select>
+        @if (productForm.get('category')?.invalid && productForm.get('category')?.touched) {
+          <span class="validation-error">Please select a category.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="imageUrl">Image URL</label>
+        <input
+          id="imageUrl"
+          type="text"
+          formControlName="imageUrl"
+          placeholder="Enter image URL"
+        />
+        @if (productForm.get('imageUrl')?.invalid && productForm.get('imageUrl')?.touched) {
+          <span class="validation-error">Please enter an image URL.</span>
+        }
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/catalog" class="btn-cancel">Cancel</a>
+        <button type="submit" [disabled]="isLoading" class="btn-submit">
+          {{ isLoading ? 'Creating...' : 'Create Product' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
