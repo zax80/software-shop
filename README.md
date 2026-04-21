@@ -1,59 +1,118 @@
 # SoftwareShop
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.8.
+## Application Purpose
+The goal of the application is to provide a platform where users can browse, 
+buy and manage software products. Users can explore a catalog of software, 
+view product details, add products to their shopping cart, and authenticated 
+users can create, edit and delete their own products.
 
-## Development server
+## User Roles
 
-To start a local development server, run:
+### Guest (Not Authenticated User)
+- Can view the Home page
+- Can browse the Catalog
+- Can view product Details
+- Can add products to Cart
+- Can Register or Login
 
-```bash
+### Authenticated User
+- Can do everything a Guest can
+- Can create new products
+- Can edit their own products
+- Can delete their own products
+
+## Public Features
+- Home page with featured categories
+- Catalog page displaying all software products
+- Details page showing full information for a specific product
+- Shopping Cart
+- Login page
+- Registration page
+
+## Authenticated User Features
+- Create new software products
+- Edit own products
+- Delete own products
+- Access to Add Product page
+
+## Main Application Flow
+1. User opens the Home page
+2. User navigates to the Catalog page
+3. User selects a product and opens the Details page
+4. User adds a product to the Shopping Cart
+5. User registers or logs in
+6. Authenticated user creates a new product
+7. The product appears in the Catalog
+
+## Data Structure
+
+### Product Object
+- _id
+- name
+- description
+- price
+- category (Antivirus, Office, Design, Development, Games, Other)
+- imageUrl
+- owner (reference to User)
+- createdAt
+- updatedAt
+
+### User Object
+- _id
+- username
+- email
+- password (hashed)
+- createdAt
+- updatedAt
+
+## Project Architecture
+- `src/app/core/` - guards, interceptors, services
+- `src/app/features/` - components (home, auth, catalog, cart...)
+- `src/app/shared/` - interfaces, pipes, validators
+- `src/app/layout/` - header, footer
+- `server/` - Node.js backend
+
+## Technologies Used
+- Angular 19
+- TypeScript
+- RxJS
+- Node.js + Express
+- MongoDB Atlas + Mongoose
+- JWT Authentication
+- CSS
+
+## How to Run the Project
+
+### Backend
+1. Navigate to server folder
+cd server
+
+2. Install dependencies
+npm install
+
+3. Create `.env` file with:
+MONGO_URI=mongodb+srv://test_db_user_one:f2fHcsyR5dF.Dsu@software-shop.wwt9ctt.mongodb.net/software-shop?retryWrites=true&w=majority&appName=software-shop
+JWT_SECRET=super_secret_key_123
+PORT=3000
+
+4. Start the server
+node index.js
+
+### Frontend
+1. Install dependencies
+npm install
+
+2. Start the application
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+3. Open the application at `http://localhost:4200`
 
-## Code scaffolding
+## Test Credentials
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Test User
+- **Email:** test@test.com
+- **Password:** 123456
 
-```bash
-ng generate component component-name
-```
+### Sample Products
+The catalog already contains several software products for testing.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
