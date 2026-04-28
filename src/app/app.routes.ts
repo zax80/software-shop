@@ -50,8 +50,15 @@ export const routes: Routes = [
   {
     path: 'cart',
     loadComponent: () =>
-      import('./features/cart/cart.component').then(m => m.CartComponent)
-  }, 
+      import('./features/cart/cart.component').then(m => m.CartComponent),
+    canActivate: [authGuard]
+  },
+  {
+  path: 'dashboard',
+  loadComponent: () =>
+    import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent),
+  canActivate: [authGuard]
+  },
   {
     path: '**',
     loadComponent: () =>

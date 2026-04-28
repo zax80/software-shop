@@ -4,6 +4,8 @@ import { ProductService } from '../../core/services/product.service';
 import { CartService } from '../../core/services/cart.service';
 import { Product } from '../../shared/interfaces/product';
 import { TruncatePipe } from '../../shared/pipes/truncate.pipe';
+import { switchMap } from 'rxjs';
+import { of } from 'rxjs';
 
 @Component({
   selector: 'app-catalog',
@@ -20,13 +22,15 @@ export class CatalogComponent implements OnInit {
   error = '';
 
   ngOnInit(): void {
-    this.productService.getAll().subscribe({
+    of(null).pipe(
+      switchMap(() => this.productService.getAll())
+    ).subscribe({
       next: (data) => {
         this.products = data;
         this.isLoading = false;
       },
       error: (err) => {
-        this.error = 'Failed to load products. Please try again.';
+        this.error = err.message || 'Failed to load products. Please try again.';
         this.isLoading = false;
       }
     });

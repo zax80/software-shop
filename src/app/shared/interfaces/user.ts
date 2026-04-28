@@ -14,3 +14,9 @@ export interface RegisterData {
   email: string;
   password: string;
 }
+
+export interface AuthResponse {
+  token: string;
+  userId: string;
+  username: string;
+}

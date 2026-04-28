@@ -1,0 +1,79 @@
+<section class="dashboard">
+  <div class="dashboard-header">
+    <div class="profile-info">
+      <div class="avatar">{{ authService.currentUser()?.username?.charAt(0)?.toUpperCase() }}</div>
+      <div class="profile-details">
+        <h1>{{ authService.currentUser()?.username }}</h1>
+        <p>{{ authService.currentUser()?.email }}</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h3>{{ myProducts.length }}</h3>
+        <p>My Products</p>
+      </div>
+      <div class="stat-card">
+        <h3>{{ cartService.cartCount() }}</h3>
+        <p>Cart Items</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <a routerLink="/create" class="action-card">
+        <span>➕</span>
+        <p>Add New Product</p>
+      </a>
+      <a routerLink="/catalog" class="action-card">
+        <span>🛍️</span>
+        <p>Browse Catalog</p>
+      </a>
+      <a routerLink="/cart" class="action-card">
+        <span>🛒</span>
+        <p>View Cart</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="section-header">
+      <h2>My Products</h2>
+      <a routerLink="/create" class="btn-add">+ Add New Product</a>
+    </div>
+
+    @if (isLoading) {
+      <p class="loading">Loading your products...</p>
+    }
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    @if (!isLoading && myProducts.length === 0) {
+      <div class="empty">
+        <p>You haven't added any products yet.</p>
+        <a routerLink="/create" class="btn-add">Add Your First Product</a>
+      </div>
+    }
+
+    <div class="products-grid">
+      @for (product of myProducts; track product._id) {
+        <div class="product-card">
+          <img [src]="product.imageUrl" [alt]="product.name" />
+          <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="category">{{ product.category }}</p>
+            <p class="price">${{ product.price }}</p>
+            <div class="actions">
+              <a [routerLink]="['/catalog', product._id]" class="btn-view">View</a>
+              <a [routerLink]="['/edit', product._id]" class="btn-edit">Edit</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

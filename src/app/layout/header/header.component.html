@@ -1,25 +1,33 @@
 <header>
   <nav>
-    <a routerLink="/home" class="logo">SoftwareShop</a>
+    <a routerLink="/home" class="logo" (click)="closeMenu()">SoftwareShop</a>
 
-    <div class="nav-links">
-      <a routerLink="/home" routerLinkActive="active">Home</a>
-      <a routerLink="/catalog" routerLinkActive="active">Catalog</a>
+    <button class="hamburger" (click)="toggleMenu()">
+      @if (isMenuOpen()) {
+        ✕
+      } @else {
+        ☰
+      }
+    </button>
 
-      <a routerLink="/cart" routerLinkActive="active" class="cart-link">
-        🛒 Cart
-        @if (cartService.cartCount() > 0) {
-          <span class="cart-badge">{{ cartService.cartCount() }}</span>
-        }
-      </a>
+    <div class="nav-links" [class.open]="isMenuOpen()">
+      <a routerLink="/home" routerLinkActive="active" (click)="closeMenu()">Home</a>
+      <a routerLink="/catalog" routerLinkActive="active" (click)="closeMenu()">Catalog</a>
 
       @if (authService.isLoggedIn()) {
-        <a routerLink="/create" routerLinkActive="active">Add Product</a>
+        <a routerLink="/cart" routerLinkActive="active" class="cart-link" (click)="closeMenu()">
+          🛒 Cart
+          @if (cartService.cartCount() > 0) {
+            <span class="cart-badge">{{ cartService.cartCount() }}</span>
+          }
+        </a>       
+        <a routerLink="/dashboard" routerLinkActive="active" (click)="closeMenu()">Dashboard</a>
+        <a routerLink="/create" routerLinkActive="active" (click)="closeMenu()">Add Product</a>
         <span class="username">{{ authService.currentUser()?.username }}</span>
-        <button (click)="logout()">Logout</button>
+        <button class="btn-logout" (click)="logout()">Logout</button>
       } @else {
-        <a routerLink="/login" routerLinkActive="active">Login</a>
-        <a routerLink="/register" routerLinkActive="active">Register</a>
+        <a routerLink="/login" routerLinkActive="active" (click)="closeMenu()">Login</a>
+        <a routerLink="/register" routerLinkActive="active" (click)="closeMenu()">Register</a>
       }
     </div>
   </nav>
